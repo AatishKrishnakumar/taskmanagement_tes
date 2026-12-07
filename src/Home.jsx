@@ -3,17 +3,10 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 
 const Home = () => {
-  const [first, setFirst] = useState({
-    name:"",
-    designation:"",
-    title: "",
-    description: "",
-    status: "Pending"
-  });
+  const [first, setFirst] = useState();
 
   const [data, setData] = useState([]);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
     getData();
@@ -29,15 +22,9 @@ const Home = () => {
       if (apiResponse.status === 201) {
         alert("Task Added");
 
-        setFirst({
-            name:"",
-            designation:"",
-          title: "",
-          description: "",
-          status: "Pending"
-        });
+        setFirst();
 
-        get();
+        getData();
       }
     } catch (error) {
       console.log(error);
@@ -73,14 +60,6 @@ const Home = () => {
     }
   };
 
-  const filteredData = data
-    ?.filter((each) =>
-      each.title?.toLowerCase().includes(search.toLowerCase())
-    )
-    .filter((each) =>
-      filter === "All" ? true : each.status === filter
-    );
-
   return (
     <div className="bg-slate-100 min-h-screen p-5">
 
@@ -95,24 +74,6 @@ const Home = () => {
         </h2>
 
         <div className="flex flex-col gap-4">
-
-          <input
-            className="border p-3 rounded-lg"
-            placeholder="Task Title"
-            value={first.title}
-            onChange={(e) =>
-              setFirst({ ...first, title: e.target.value })
-            }
-          />
-
-          <textarea
-            className="border p-3 rounded-lg"
-            placeholder="Task Description"
-            value={first.description}
-            onChange={(e) =>
-              setFirst({ ...first, description: e.target.value })
-            }
-          />
 
         </div>
 

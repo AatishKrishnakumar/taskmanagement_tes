@@ -5,11 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 
 const EditTask = () => {
-  const [date, setDate] = useState({
-    title: "",
-    description: "",
-    status: "Pending"
-  });
+  const [date, setDate] = useState();
 
   useEffect(() => {
     get();
@@ -53,32 +49,9 @@ const EditTask = () => {
           Edit Task
         </h1>
 
-        <div className="flex flex-col gap-4">
-
-          <input
-            className="border p-3 rounded-lg"
-            placeholder="Write the 
-            Title"
-            value={date.title}
-            onChange={(e) =>
-              setDate({ ...date, title: e.target.value })
-            }
-          />
-
-          <textarea
-            className="border p-3 rounded-lg"
-            placeholder="Task Description"
-            value={date.description}
-            onChange={(e) =>
-              setDate({ ...date, description: e.target.value })
-            }
-          />
-
-        </div>
+        <div className="flex flex-col gap-4"/> </div>
 
       </div>
-
-    </div>
   );
 };
 
